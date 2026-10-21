@@ -1,0 +1,10 @@
+{
+  "source_sha256": {
+    "results/main/benchmark_summary.csv": "6a01525211b0c869862c91a4d3718f54f65189b4455b2e6e421de35bebb12e05",
+    "results/main/finite_power.csv": "530f81c9d7c87cc63101648c0ed332fa37c97085f59b749a05d4fe8ae4d9d5c0",
+    "results/main/pilot_costs.csv": "5257fda6938950c2ef71f7c4551182f2205c2896338d672e28f17189910daf8e",
+    "results/main/solver_positive/summary.csv": "234ef7c2916d4a52ab69deafb82ce57a50d97b3ffccd782451c154d40a8bd01a"
+  },
+  "tables_generated_from_frozen_results": true,
+  "figures_generated_by_experiments_figures": true
+}

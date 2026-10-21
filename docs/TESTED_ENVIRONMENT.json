@@ -1,0 +1,40 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "logical_processors": 8,
+  "dependencies": {
+    "attrs": "26.1.0",
+    "contourpy": "1.4.0",
+    "cycler": "0.12.1",
+    "fonttools": "4.67.0",
+    "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1",
+    "kiwisolver": "1.5.1",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4",
+    "packaging": "26.3",
+    "pillow": "13.0.0",
+    "PyMuPDF": "1.26.5",
+    "pyparsing": "3.3.3",
+    "python-dateutil": "2.9.0.post0",
+    "PyYAML": "6.0.3",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.9.1",
+    "scipy": "1.18.1",
+    "setuptools": "80.9.0",
+    "six": "1.17.0",
+    "typing_extensions": "4.16.0"
+  },
+  "pip": "25.0.1",
+  "compiler": "g++.exe (Rev6, Built by MSYS2 project) 16.1.0",
+  "tex_compiler": "Tectonic 0.17.0+20260731",
+  "compiler_flags": [
+    "-O3",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra"
+  ],
+  "date": "2026-10-21",
+  "installation": "Fresh isolated environment, requirements installation and optional editable installation succeeded. Scientific rerun also uses the same pinned NumPy/SciPy/Matplotlib versions. No absolute interpreter or machine directory paths are recorded."
+}

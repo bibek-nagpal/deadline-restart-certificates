@@ -1,0 +1,22 @@
+\begin{table}[tbp]
+\centering
+\caption{Average selected-policy deadline success at $n=1000$, $c=2$ work ticks and $D=120$. Exact policy probabilities are averaged over 1,000 training draws per analytic population and 300 for random-walk search. The oracle is restricted to the declared policy family. Exact denotes the exact-binomial grid procedure; BJ denotes Berk--Jones.}
+\label{tab:matched}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Population & Baseline & Oracle & Empirical & DKW & KL & Exact & BJ \\
+\midrule
+Exponential & 0.9502 & 0.9502 & 0.9478 & 0.9502 & 0.9502 & 0.9502 & 0.9502 \\
+Weibull 0.6 & 0.8553 & 0.9939 & 0.9937 & 0.9928 & 0.9932 & 0.9933 & 0.9933 \\
+Weibull 1.6 & 0.8524 & 0.8524 & 0.8524 & 0.8524 & 0.8524 & 0.8524 & 0.8524 \\
+Lognormal & 0.8390 & 0.9111 & 0.9090 & 0.8757 & 0.8483 & 0.8730 & 0.8694 \\
+Shifted lognormal & 0.9509 & 0.9531 & 0.9521 & 0.9509 & 0.9509 & 0.9509 & 0.9509 \\
+Mixture & 0.5610 & 0.9352 & 0.9338 & 0.9279 & 0.9317 & 0.9322 & 0.9322 \\
+Rare fast & 0.0200 & 0.4545 & 0.4545 & 0.0200 & 0.4545 & 0.4545 & 0.4545 \\
+Deterministic & 1.0000 & 1.0000 & 1.0000 & 1.0000 & 1.0000 & 1.0000 & 1.0000 \\
+Random walk & 0.6101 & 0.9998 & 0.9998 & 0.9998 & 0.9998 & 0.9998 & 0.9998 \\
+\bottomrule
+\end{tabular}
+\end{table}

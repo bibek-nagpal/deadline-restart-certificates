@@ -1,0 +1,8 @@
+{
+  "schema": "https://citation-file-format.github.io/1.2.0/schema.json",
+  "schema_sha256": "0b8d22140da702d766df318dcff3a91af2f39521298dcf36d76315fd99cc169b",
+  "cff_version": "1.2.0",
+  "valid": true,
+  "authorship_status": "Sole author name not supplied. Provisional collective project attribution is explicit, not an identified human or AI author.",
+  "license_status": "Unassigned by explicit author decision; private release only."
+}

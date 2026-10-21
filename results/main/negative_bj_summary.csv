@@ -1,0 +1,10 @@
+n,overhead,method,replications,restart_rate,heldout_gain,reason
+50,0,bj,100,0.0,0.0,All selections equal baseline exactly; existing held-out baseline applies.
+50,8,bj,100,0.0,0.0,All selections equal baseline exactly; existing held-out baseline applies.
+50,32,bj,100,0.0,0.0,All selections equal baseline exactly; existing held-out baseline applies.
+200,0,bj,100,0.0,0.0,All selections equal baseline exactly; existing held-out baseline applies.
+200,8,bj,100,0.0,0.0,All selections equal baseline exactly; existing held-out baseline applies.
+200,32,bj,100,0.0,0.0,All selections equal baseline exactly; existing held-out baseline applies.
+1000,0,bj,100,0.0,0.0,All selections equal baseline exactly; existing held-out baseline applies.
+1000,8,bj,100,0.0,0.0,All selections equal baseline exactly; existing held-out baseline applies.
+1000,32,bj,100,0.0,0.0,All selections equal baseline exactly; existing held-out baseline applies.

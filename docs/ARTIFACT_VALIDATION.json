@@ -1,0 +1,16 @@
+{
+  "scientific_core_models_and_two_solvers_byte_identical": true,
+  "frozen_principal_summary_files_byte_identical": 6,
+  "regenerated_table_files_byte_identical": 4,
+  "regenerated_figure_png_files_byte_identical": 4,
+  "manuscript_only_change_is_corrected_data_availability": true,
+  "resolved_bibliography_keys": 17,
+  "unique_reference_labels": 52,
+  "tex_warnings": [],
+  "pdf_pages": 17,
+  "pdf_text_out_of_bounds": [],
+  "embedded_fonts": 28,
+  "all_fonts_embedded": true,
+  "reported_critical_values_present": true,
+  "original_frozen_package_files_preserved": 416
+}

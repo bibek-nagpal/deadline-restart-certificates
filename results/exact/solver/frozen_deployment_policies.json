@@ -1,0 +1,482 @@
+[
+  {
+    "overhead": 0,
+    "policy": 0,
+    "cutoff": 512
+  },
+  {
+    "overhead": 0,
+    "policy": 4,
+    "cutoff": 32
+  },
+  {
+    "overhead": 0,
+    "policy": 5,
+    "cutoff": 40
+  },
+  {
+    "overhead": 0,
+    "policy": 9,
+    "cutoff": 72
+  },
+  {
+    "overhead": 0,
+    "policy": 14,
+    "cutoff": 112
+  },
+  {
+    "overhead": 0,
+    "policy": 15,
+    "cutoff": 120
+  },
+  {
+    "overhead": 0,
+    "policy": 16,
+    "cutoff": 128
+  },
+  {
+    "overhead": 0,
+    "policy": 17,
+    "cutoff": 136
+  },
+  {
+    "overhead": 0,
+    "policy": 19,
+    "cutoff": 152
+  },
+  {
+    "overhead": 0,
+    "policy": 20,
+    "cutoff": 160
+  },
+  {
+    "overhead": 0,
+    "policy": 21,
+    "cutoff": 168
+  },
+  {
+    "overhead": 0,
+    "policy": 22,
+    "cutoff": 176
+  },
+  {
+    "overhead": 0,
+    "policy": 23,
+    "cutoff": 184
+  },
+  {
+    "overhead": 0,
+    "policy": 24,
+    "cutoff": 192
+  },
+  {
+    "overhead": 0,
+    "policy": 25,
+    "cutoff": 200
+  },
+  {
+    "overhead": 0,
+    "policy": 28,
+    "cutoff": 224
+  },
+  {
+    "overhead": 0,
+    "policy": 29,
+    "cutoff": 232
+  },
+  {
+    "overhead": 0,
+    "policy": 30,
+    "cutoff": 240
+  },
+  {
+    "overhead": 0,
+    "policy": 31,
+    "cutoff": 248
+  },
+  {
+    "overhead": 0,
+    "policy": 32,
+    "cutoff": 256
+  },
+  {
+    "overhead": 0,
+    "policy": 33,
+    "cutoff": 264
+  },
+  {
+    "overhead": 0,
+    "policy": 34,
+    "cutoff": 272
+  },
+  {
+    "overhead": 0,
+    "policy": 35,
+    "cutoff": 280
+  },
+  {
+    "overhead": 0,
+    "policy": 36,
+    "cutoff": 288
+  },
+  {
+    "overhead": 0,
+    "policy": 37,
+    "cutoff": 296
+  },
+  {
+    "overhead": 0,
+    "policy": 38,
+    "cutoff": 304
+  },
+  {
+    "overhead": 0,
+    "policy": 39,
+    "cutoff": 312
+  },
+  {
+    "overhead": 0,
+    "policy": 40,
+    "cutoff": 320
+  },
+  {
+    "overhead": 0,
+    "policy": 41,
+    "cutoff": 328
+  },
+  {
+    "overhead": 0,
+    "policy": 42,
+    "cutoff": 336
+  },
+  {
+    "overhead": 0,
+    "policy": 44,
+    "cutoff": 352
+  },
+  {
+    "overhead": 0,
+    "policy": 46,
+    "cutoff": 368
+  },
+  {
+    "overhead": 0,
+    "policy": 47,
+    "cutoff": 376
+  },
+  {
+    "overhead": 0,
+    "policy": 48,
+    "cutoff": 384
+  },
+  {
+    "overhead": 0,
+    "policy": 49,
+    "cutoff": 392
+  },
+  {
+    "overhead": 0,
+    "policy": 50,
+    "cutoff": 400
+  },
+  {
+    "overhead": 0,
+    "policy": 51,
+    "cutoff": 408
+  },
+  {
+    "overhead": 0,
+    "policy": 53,
+    "cutoff": 424
+  },
+  {
+    "overhead": 0,
+    "policy": 54,
+    "cutoff": 432
+  },
+  {
+    "overhead": 0,
+    "policy": 55,
+    "cutoff": 440
+  },
+  {
+    "overhead": 0,
+    "policy": 56,
+    "cutoff": 448
+  },
+  {
+    "overhead": 0,
+    "policy": 57,
+    "cutoff": 456
+  },
+  {
+    "overhead": 0,
+    "policy": 58,
+    "cutoff": 464
+  },
+  {
+    "overhead": 0,
+    "policy": 59,
+    "cutoff": 472
+  },
+  {
+    "overhead": 0,
+    "policy": 60,
+    "cutoff": 480
+  },
+  {
+    "overhead": 8,
+    "policy": 0,
+    "cutoff": 512
+  },
+  {
+    "overhead": 8,
+    "policy": 15,
+    "cutoff": 120
+  },
+  {
+    "overhead": 8,
+    "policy": 19,
+    "cutoff": 152
+  },
+  {
+    "overhead": 8,
+    "policy": 20,
+    "cutoff": 160
+  },
+  {
+    "overhead": 8,
+    "policy": 21,
+    "cutoff": 168
+  },
+  {
+    "overhead": 8,
+    "policy": 23,
+    "cutoff": 184
+  },
+  {
+    "overhead": 8,
+    "policy": 28,
+    "cutoff": 224
+  },
+  {
+    "overhead": 8,
+    "policy": 30,
+    "cutoff": 240
+  },
+  {
+    "overhead": 8,
+    "policy": 31,
+    "cutoff": 248
+  },
+  {
+    "overhead": 8,
+    "policy": 33,
+    "cutoff": 264
+  },
+  {
+    "overhead": 8,
+    "policy": 34,
+    "cutoff": 272
+  },
+  {
+    "overhead": 8,
+    "policy": 35,
+    "cutoff": 280
+  },
+  {
+    "overhead": 8,
+    "policy": 36,
+    "cutoff": 288
+  },
+  {
+    "overhead": 8,
+    "policy": 37,
+    "cutoff": 296
+  },
+  {
+    "overhead": 8,
+    "policy": 38,
+    "cutoff": 304
+  },
+  {
+    "overhead": 8,
+    "policy": 40,
+    "cutoff": 320
+  },
+  {
+    "overhead": 8,
+    "policy": 41,
+    "cutoff": 328
+  },
+  {
+    "overhead": 8,
+    "policy": 42,
+    "cutoff": 336
+  },
+  {
+    "overhead": 8,
+    "policy": 43,
+    "cutoff": 344
+  },
+  {
+    "overhead": 8,
+    "policy": 44,
+    "cutoff": 352
+  },
+  {
+    "overhead": 8,
+    "policy": 46,
+    "cutoff": 368
+  },
+  {
+    "overhead": 8,
+    "policy": 47,
+    "cutoff": 376
+  },
+  {
+    "overhead": 8,
+    "policy": 48,
+    "cutoff": 384
+  },
+  {
+    "overhead": 8,
+    "policy": 50,
+    "cutoff": 400
+  },
+  {
+    "overhead": 8,
+    "policy": 51,
+    "cutoff": 408
+  },
+  {
+    "overhead": 8,
+    "policy": 52,
+    "cutoff": 416
+  },
+  {
+    "overhead": 8,
+    "policy": 53,
+    "cutoff": 424
+  },
+  {
+    "overhead": 8,
+    "policy": 54,
+    "cutoff": 432
+  },
+  {
+    "overhead": 8,
+    "policy": 55,
+    "cutoff": 440
+  },
+  {
+    "overhead": 8,
+    "policy": 57,
+    "cutoff": 456
+  },
+  {
+    "overhead": 8,
+    "policy": 59,
+    "cutoff": 472
+  },
+  {
+    "overhead": 8,
+    "policy": 60,
+    "cutoff": 480
+  },
+  {
+    "overhead": 32,
+    "policy": 0,
+    "cutoff": 512
+  },
+  {
+    "overhead": 32,
+    "policy": 18,
+    "cutoff": 144
+  },
+  {
+    "overhead": 32,
+    "policy": 19,
+    "cutoff": 152
+  },
+  {
+    "overhead": 32,
+    "policy": 20,
+    "cutoff": 160
+  },
+  {
+    "overhead": 32,
+    "policy": 28,
+    "cutoff": 224
+  },
+  {
+    "overhead": 32,
+    "policy": 29,
+    "cutoff": 232
+  },
+  {
+    "overhead": 32,
+    "policy": 30,
+    "cutoff": 240
+  },
+  {
+    "overhead": 32,
+    "policy": 33,
+    "cutoff": 264
+  },
+  {
+    "overhead": 32,
+    "policy": 34,
+    "cutoff": 272
+  },
+  {
+    "overhead": 32,
+    "policy": 35,
+    "cutoff": 280
+  },
+  {
+    "overhead": 32,
+    "policy": 37,
+    "cutoff": 296
+  },
+  {
+    "overhead": 32,
+    "policy": 41,
+    "cutoff": 328
+  },
+  {
+    "overhead": 32,
+    "policy": 42,
+    "cutoff": 336
+  },
+  {
+    "overhead": 32,
+    "policy": 44,
+    "cutoff": 352
+  },
+  {
+    "overhead": 32,
+    "policy": 45,
+    "cutoff": 360
+  },
+  {
+    "overhead": 32,
+    "policy": 46,
+    "cutoff": 368
+  },
+  {
+    "overhead": 32,
+    "policy": 48,
+    "cutoff": 384
+  },
+  {
+    "overhead": 32,
+    "policy": 50,
+    "cutoff": 400
+  },
+  {
+    "overhead": 32,
+    "policy": 51,
+    "cutoff": 408
+  }
+]

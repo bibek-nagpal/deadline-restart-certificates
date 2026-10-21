@@ -1,0 +1,960 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[round,authoryear]{natbib}
+\usepackage{caption}
+\usepackage[section]{placeins}
+\usepackage{needspace}
+\usepackage[colorlinks=true,citecolor=blue,urlcolor=blue,linkcolor=blue]{hyperref}
+\hypersetup{pdftitle={Finite-sample certificates for deadline restart decisions}}
+\urlstyle{same}
+\renewcommand{\bibfont}{\small\raggedright}
+\numberwithin{equation}{section}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{2pt}
+\setlength{\textfloatsep}{16pt plus 3pt minus 3pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\kl}{\operatorname{kl}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Poi}{\operatorname{Poisson}}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\title{Finite-sample certificates for deadline restart decisions}
+\author{[Author name(s)]\\
+  \small [Affiliation(s)]\\
+  \small Correspondence: \texttt{[email address]}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Restart policies learned from runtime observations can increase completion
+probability before a deadline, but their apparent advantage is subject to
+selection error and the cost of collecting pilot data. We analyze a
+finite-sample certification framework that selects a restart policy only when
+a simultaneous confidence band establishes improvement over no restart.
+We prove that observations uniformly censored before the deployment deadline
+cannot support distribution-free strict-improvement certification with power
+exceeding the allowed error probability. For a two-point rare-fast runtime
+family, we derive a quadratic sample-size obstruction for the specified
+Dvoretzky--Kiefer--Wolfowitz certificate, linear-order power for local binomial
+certificates, and a matching information lower bound. Exact finite-sample
+calculations quantify the slow convergence to the asymptotic power.
+Matched experiments compare DKW, KL, exact-binomial, and globally calibrated
+Berk--Jones confidence constructions on analytic runtime laws and randomized
+search. Independent WalkSAT evaluation covers both beneficial and
+non-beneficial restart configurations. In the beneficial configuration,
+selected after exploratory screening, exact-binomial certification selects
+restarts in 97 of 100 trials with 5,000 pilot runs and achieves estimated
+deadline success 0.345 versus 0.276 without restart. An explicit expenditure
+analysis identifies the number of repeated deployments required to amortize
+learning. The results characterize the information, statistical power, and
+computational costs governing certified deadline restart decisions.
+\end{abstract}
+\noindent\textbf{Keywords:} stochastic restart; deadline completion; censored
+runtimes; simultaneous confidence bands; policy selection; learning cost.
+
+\section{Introduction}\label{sec:introduction}
+
+The runtime of a randomized search can vary substantially between independent
+runs on the same instance. Restarting an unfinished run exchanges its
+accumulated progress for another opportunity to finish quickly. This can
+increase the probability of completion before a deadline, but the effect
+depends on the runtime distribution, the restart penalty, and the cutoff.
+A cutoff estimated from a small sample may appear beneficial because it was
+selected to exploit sampling variation.
+
+We study the following decision. Given a fixed runtime population, deadline,
+restart penalty, and finite family of fresh-run schedules, use a fixed pilot
+sample to select a schedule whose deadline-success probability is certified
+to exceed that of no restart. The error probability refers to pilot
+sampling; the certificate concerns the success probability of the selected
+policy rather than the outcome of an individual deployment.
+
+A simultaneous confidence band for the runtime cumulative distribution
+function (CDF) supplies a direct solution. Propagating its endpoints through
+the independent-attempt success formula gives simultaneous bounds for every
+schedule in the family. The same pilot observations can then select a cutoff
+and certify its improvement. The usefulness of this construction depends on
+three distinct considerations: whether the observations identify the
+baseline, whether the confidence bounds resolve the relevant probabilities,
+and whether repeated deployment can repay the pilot expenditure.
+
+The paper develops this analysis through six contributions:
+\begin{enumerate}
+\item A finite-sample certification framework for selecting deadline restart
+policies relative to a no-restart baseline.
+\item An identification limitation when every runtime observation is censored
+before the deployment deadline.
+\item Finite-sample and asymptotic power calculations for rare-fast runtime
+distributions, including a sample-order information lower bound.
+\item A matched comparison of DKW, KL, exact-binomial, and Berk--Jones
+confidence constructions.
+\item Computational validation on analytic distributions and randomized
+search, with independent evaluation of beneficial and non-beneficial
+WalkSAT restart configurations.
+\item An analysis of pilot-data costs and the reuse required for learned
+policies to improve computational expenditure.
+\end{enumerate}
+
+The framework applies established simultaneous-inference methods to a
+baseline-relative restart decision. The analysis makes their information
+requirements, finite-sample behavior, and deployment costs explicit.
+
+\section{Related literature}\label{sec:related}
+
+\citet{luby1993} established optimal fixed-cutoff restarting for a known
+runtime law under an expected-time objective and a universal strategy with
+logarithmic overhead relative to an ideal strategy. Their tail analysis and
+discussion of the cost of learning a fixed instance's runtime law are
+also relevant to deadline decisions. \citet{gomes2000} demonstrated heavy
+tails and substantial restart benefits in satisfiability and constraint
+search. \citet{hoos1998} developed fixed-instance runtime-distribution
+evaluation, distinguished deadline and expected-time criteria, and examined
+the consequences of algorithm parameters and instance aggregation.
+
+Deadline-oriented restart models were studied by
+\citet{moorsel2004,wolter2010,lorenz2016}. Wolter's treatment includes
+unequal attempt durations, restart penalties, residual time, comparison with
+no restart, and cutoff selection from censored hazard estimates with
+pointwise confidence intervals. The present formulation uses a simultaneous
+finite-sample CDF event to control the improvement of the selected schedule,
+and analyzes when such control can be informative.
+
+\citet{streeter2007} learn restart schedules for ensembles of instances.
+Their profile failure probabilities use the same independent-runtime
+product, and their bounded-cost formulation incorporates censored traces
+and uniform generalization guarantees over schedule families.
+Their expected capped-cost objective and trace design differ from the
+fixed-population strict-improvement target considered here.
+\citet{hutter2011} handle censored runtimes through model-based imputation in
+algorithm configuration. Such predictions introduce modeling structure
+beyond the unrestricted distribution class used in our identification
+result. High-confidence policy improvement more generally is developed by
+\citet{thomas2015}; simultaneous inference gives a specialized way to
+account for cutoff selection on the same sample.
+
+Probability objectives also arise in first-passage restarting:
+\citet{belan2018} studies splitting probabilities for processes terminating
+in success or failure. Budgeted learning with controlled restarts is
+considered in the cumulative-reward setting by \citet{cayci2025}.
+Here the target is strict improvement in completion probability within one
+fixed total deadline.
+
+The comparison of confidence constructions draws on established statistical
+results. The DKW--Massart inequality controls uniform absolute CDF error
+\citep{massart1990}; binomial likelihood and exact-tail intervals adapt to
+small probabilities \citep{clopper1934}. The tests of \citet{berk1979}
+and bands of \citet{owen1995} provide global tail-sensitive inference.
+\citet{duembgen2023} develops refinements that preserve tail accuracy while
+improving central behavior, including extensions to distributions with
+atoms. Our power comparison distinguishes the specified DKW construction
+from tail-sensitive procedures. The Berk--Jones comparator allows this
+distinction to be assessed without equating global inference with uniform
+absolute error.
+
+\section{Model and certification procedure}\label{sec:method}
+
+\subsection{Fresh attempts and deadline accounting}
+
+Let $T>0$ be a fresh-attempt runtime with CDF $F$. Pilot runs and deployment
+attempts are independent and identically distributed from this same
+population. Restart discards all progress. A deadline $D>0$ and restart
+penalty $c\geq0$ are fixed. A deterministic schedule
+$s=(t_1,\ldots,t_{m(s)})$ is feasible if
+\begin{equation}\label{eq:feasible}
+t_j>0,\qquad
+\sum_{j=1}^{m(s)}t_j+(m(s)-1)c\leq D.
+\end{equation}
+There is no charge before the first attempt or after the last one.
+Completion exactly at an allocated duration counts as success. The
+deadline-success probability is
+\begin{equation}\label{eq:value}
+P_F(s)=1-\prod_{j=1}^{m(s)}[1-F(t_j)].
+\end{equation}
+Indeed, failure requires all independent attempts to exceed their allocated
+durations. The baseline is $s_0=(D)$, with $P_F(s_0)=F(D)$.
+
+The numerical study uses integer ticks and a finite cutoff family
+$\mathcal S$ containing $s_0$. For cutoff $\tau$, an attempt receives
+$\tau$ ticks only if enough time remains to pay $c$ and begin another
+positive-duration attempt. Otherwise the final attempt receives the
+remaining budget, which can be as large as $\tau+c$. All policy values,
+confidence procedures, and direct deployments use this terminal convention.
+The population oracle and regret are defined within $\mathcal S$:
+\begin{equation}\label{eq:regret}
+P_F^\star=\max_{s\in\mathcal S}P_F(s),\qquad
+R_F(s)=P_F^\star-P_F(s).
+\end{equation}
+
+\subsection{Observation design and confidence bands}
+
+For a fixed sample size $n$, observe each pilot through completion or $D$,
+retaining the completion indicator. Unfinished pilots may be represented
+by $+\infty$ when evaluating CDF queries at or below $D$. A pilot completed
+exactly at $D$ remains a completion. Let
+$\widehat F_n(t)=n^{-1}\sum_{i=1}^n\ind\{T_i\leq t\}$.
+The prespecified grid
+$\mathcal T=\{v_1<\cdots<v_G\}$ contains $D$ and every duration queried
+by a policy in $\mathcal S$.
+
+We construct bands $(L_n,U_n)$ satisfying
+\begin{equation}\label{eq:coverage}
+\Prb_F\!\left\{L_n(v)\leq F(v)\leq U_n(v)
+\text{ for every }v\in\mathcal T\right\}\geq1-\delta .
+\end{equation}
+The four constructions are as follows.
+
+\paragraph{DKW.}
+With $\epsilon_n=\sqrt{\log(2/\delta)/(2n)}$, use
+\begin{equation}\label{eq:dkw}
+L_n(t)=\max\{0,\widehat F_n(t)-\epsilon_n\},\qquad
+U_n(t)=\min\{1,\widehat F_n(t)+\epsilon_n\}.
+\end{equation}
+The DKW--Massart event covers the full CDF, including atomic distributions.
+
+\paragraph{KL grid.}
+For $x,p\in[0,1]$, let
+\[
+\kl(x,p)=x\log(x/p)+(1-x)\log((1-x)/(1-p)),
+\]
+with its usual endpoint limits. At each grid query use the interval
+\begin{equation}\label{eq:kl}
+\{p\in[0,1]:n\kl(\widehat F_n(v),p)\leq a_G\},
+\qquad a_G=\log(2G/\delta).
+\end{equation}
+A Chernoff bound controls each binomial tail by $e^{-a_G}$.
+A union bound over $2G$ tails proves \eqref{eq:coverage}.
+The grid counts may be dependent.
+
+\paragraph{Exact-binomial grid.}
+Set $\alpha=\delta/(2G)$, and let $Q_u(a,b)$ denote the $u$ quantile of a
+beta distribution with parameters $(a,b)$. At a query with $k$ completions,
+the Clopper--Pearson endpoints are
+\begin{equation}\label{eq:cp}
+\ell_{k,n}=
+\begin{cases}0,&k=0,\\Q_\alpha(k,n-k+1),&k>0,\end{cases}
+\quad
+u_{k,n}=
+\begin{cases}1,&k=n,\\Q_{1-\alpha}(k+1,n-k),&k<n.\end{cases}
+\end{equation}
+Exact binomial tail inversion and a union bound give
+\eqref{eq:coverage}. At matched $G$ and $\delta$, these intervals are
+contained in the KL intervals. Consequently every KL-positive pilot also
+has a positive exact-grid certificate. This ordering concerns confidence
+bounds, not the true regret of the selected cutoffs.
+
+\paragraph{Berk--Jones/Owen.}
+For the empirical CDF $G_n$ of $n$ independent uniforms, consider
+\begin{equation}\label{eq:bjstat}
+S_n=\sup_{0<u<1}n\kl(G_n(u),u).
+\end{equation}
+We invert $n\kl(\widehat F_n(t),p)\leq\kappa_n$, using a globally calibrated
+threshold $\kappa_n$. The statistic is evaluated at both the left and
+right limits at every uniform order statistic. For arbitrary $F$, the
+queried empirical process has the representation $G_n(F(t))$, a restriction
+of the full uniform process. The resulting band is conservative for
+distributions with atoms.
+
+Finite-sample calibration uses $M=50{,}000$ simulated statistics for each
+$n\in\{50,200,1000,5000\}$. To include numerical calibration uncertainty,
+allocate $\eta=0.001$ over these $J=4$ sample sizes and target conditional
+pilot error $\widetilde\delta=\delta-\eta=0.049$. Choose the one-based rank
+$r$ so that
+\begin{equation}\label{eq:calrank}
+\Prb\{\Bin(M,1-\widetilde\delta)\geq r\}\leq\eta/J,
+\end{equation}
+and take $\kappa_n$ to be the upward-rounded $r$th simulated order statistic.
+Here $r=47{,}717$. With probability at least $1-\eta$ over calibration,
+all four thresholds have conditional pilot coverage at least
+$1-\widetilde\delta$. Each independent pilot therefore has unconditional
+failure probability at most $\eta+\widetilde\delta=\delta$.
+The proof is given in Appendix~\ref{app:calibration}.
+
+The thresholds are $5.280700$, $5.608995$, $5.914041$, and $6.137221$,
+respectively. A separate set of $10{,}000$ uniform samples per $n$ gives
+validation coverages $0.9550$, $0.9559$, $0.9543$, and $0.9556$.
+These checks are not used to adjust the thresholds. Ordered uniforms are
+generated from normalized independent exponential spacings.
+
+\paragraph{Monotonicity and error allocation.}
+For every construction we tighten the grid band by replacing each lower
+endpoint by the maximum of preceding lower endpoints, and each upper
+endpoint by the minimum of subsequent upper endpoints. This preserves
+coverage for a CDF. Each method is calibrated separately at $\delta=0.05$.
+The probability statements are marginal for the declared pilot experiment,
+not joint guarantees across methods, sample sizes, or repeated trials.
+
+\subsection{Selection and the improvement certificate}
+
+For a band $(L_n,U_n)$, write $P_{L_n}(s)$ and $P_{U_n}(s)$ for
+\eqref{eq:value} evaluated at its endpoints. Define
+\begin{equation}\label{eq:gain}
+g_n(s)=
+\begin{cases}
+P_{L_n}(s)-U_n(D),&s\ne s_0,\\
+0,&s=s_0.
+\end{cases}
+\end{equation}
+The certified rule selects a maximizer of $g_n$ if its value is strictly
+positive and otherwise returns $s_0$. In the implementation the threshold
+is $\gamma=10^{-12}$ to exclude numerical ties. An empirical comparator
+maximizes $P_{\widehat F_n}(s)$, with baseline-favoring ties.
+
+\begin{theorem}[Simultaneous certification]\label{thm:certificate}
+Suppose \eqref{eq:coverage} holds and every policy in $\mathcal S$ queries
+only $\mathcal T$. On the coverage event,
+\begin{equation}\label{eq:policyband}
+P_{L_n}(s)\leq P_F(s)\leq P_{U_n}(s)
+\qquad\text{for every }s\in\mathcal S.
+\end{equation}
+For a selected restart $\widehat s$ with $g_n(\widehat s)>0$,
+\begin{equation}\label{eq:certifiedgain}
+P_F(\widehat s)-F(D)\geq g_n(\widehat s)>0.
+\end{equation}
+In particular,
+$\Prb_F\{P_F(\widehat s)<F(D)\}\leq\delta$.
+For any selected policy, including fallback,
+\begin{equation}\label{eq:regretband}
+R_F(\widehat s)\leq
+\max_{s\in\mathcal S}P_{U_n}(s)-P_{L_n}(\widehat s)
+\end{equation}
+on the same event.
+\end{theorem}
+
+Monotonicity of \eqref{eq:value} proves the result. Simultaneous CDF
+coverage accounts for choosing the cutoff on the pilot sample; no additional
+union bound over schedules is needed. The rule remains a fixed-sample
+procedure: optional stopping or selecting a confidence method after
+inspecting its certificates requires additional error control.
+
+\section{Identification and certification power}\label{sec:theory}
+
+\subsection{Observations censored before the deadline}
+
+\begin{proposition}[Complete early censoring]\label{prop:censor}
+Fix $C<D$. Suppose all pilots are observed as
+$(\min\{T_i,C\},\ind\{T_i\leq C\})$.
+Let a procedure, possibly randomized and selecting its schedule from the
+data, have probability at most $\delta$ of falsely asserting a strictly
+positive improvement over $s_0$ for every positive-runtime distribution.
+Then its probability of asserting strict improvement is at most $\delta$
+under every such distribution, for every sample size.
+\end{proposition}
+
+The observed law leaves the no-restart probability $F(D)$ unidentified.
+Moving every unobserved runtime to $D$ preserves all pilot observations
+while making the baseline certain to succeed. The limitation concerns
+distribution-free strict improvement; it does not apply to tail-restricted
+models, identifiable shorter-time baselines, or designs in which some
+pilots reach $D$. Proofs of the propositions are collected in
+Appendix~\ref{app:proofs}.
+
+For an explicit example, take $D=10$, $C=2$, $c=0$, and five attempts of
+duration $2$. Both populations put mass $0.2$ at runtime $1$. Put the
+remaining mass at $20$ in population A and at $8$ in population B.
+Their observations through $C$ coincide. Restart success is $0.67232$ in
+both, but no-restart success is $0.2$ in A and $1$ in B, giving gains
+$0.47232$ and $-0.32768$.
+
+\subsection{A rare-fast runtime family}
+
+For an integer $m\geq2$, let $D=m$, $c=0$, and
+\begin{equation}\label{eq:rarefamily}
+\Prb\{T=1\}=m^{-1},\qquad
+\Prb\{T=2m\}=1-m^{-1}.
+\end{equation}
+Compare only $s_0=(m)$ and the schedule $s_m$ consisting of $m$ unit
+attempts. Their success probabilities are
+\begin{equation}\label{eq:rarevalues}
+P_F(s_0)=m^{-1},\qquad
+P_F(s_m)=1-(1-m^{-1})^m.
+\end{equation}
+For pilots through $D$, both queried empirical CDF values equal $K/n$,
+where $K\sim\Bin(n,1/m)$ and $G=2$. Certification power is the probability
+that the rule produces a positive lower gain.
+
+\begin{proposition}[DKW power bound]\label{prop:dkw}
+For \eqref{eq:rarefamily}, the certificate based on \eqref{eq:dkw} has power
+at most
+\begin{equation}\label{eq:dkwpower}
+\min\left\{1,\frac{1}{m}\sqrt{\frac{2n}{\log(2/\delta)}}\right\}.
+\end{equation}
+At fixed $\delta$, its power tends to zero whenever $n=o(m^2)$.
+\end{proposition}
+
+\begin{proposition}[Linear-order limiting power]\label{prop:limit}
+Fix $b>0$ and $\delta\in(0,1)$, and let $n=\lceil bm\rceil$.
+For \eqref{eq:rarefamily}, both the two-query KL certificate and its matched
+exact-binomial counterpart have power tending to $1-e^{-b}$ as
+$m\to\infty$. This statement uses exact arithmetic and the decision
+threshold zero.
+\end{proposition}
+
+\begin{proposition}[Information lower bound]\label{prop:lower}
+Any distribution-free valid strict-improvement certificate in this
+two-policy family has power under \eqref{eq:rarefamily} at most
+\begin{equation}\label{eq:infolower}
+1-(1-\delta)(1-m^{-1})^n.
+\end{equation}
+Attaining a fixed power greater than $\delta$ therefore requires
+$n=\Omega(m)$.
+\end{proposition}
+
+Propositions~\ref{prop:limit} and \ref{prop:lower} identify a linear sample
+order for this example. Proposition~\ref{prop:dkw} identifies a quadratic
+obstruction for the specified absolute-error certificate. Tail-sensitive
+global bands are not subject to that DKW-specific argument.
+
+\subsection{Finite-sample power and convergence}\label{sec:finitepower}
+
+Conditionally on $K=k\geq1$, the KL endpoints multiplied by $n$ converge
+to the two positive roots of
+\begin{equation}\label{eq:root}
+k\log(k/y)+y-k=\log(4/\delta).
+\end{equation}
+The smaller root can be small, particularly for $k=1$. A positive
+limiting lower restart probability may therefore take substantial $m$
+to exceed the finite-sample upper bound on the baseline.
+
+For a method with count-specific endpoints $\ell_{k,n},u_{k,n}$,
+we compute finite-sample power as
+\begin{equation}\label{eq:finitepower}
+\pi_{m,n}=
+\sum_{k=0}^n
+\binom{n}{k}m^{-k}(1-m^{-1})^{n-k}
+\ind\!\left\{1-(1-\ell_{k,n})^m-u_{k,n}>\gamma\right\}.
+\end{equation}
+The numerical sums omit only binomial tails with combined probability
+below approximately $2\times10^{-13}$; the omitted probability is recorded.
+KL roots use 52 outward bisection steps, and exact-binomial endpoints use
+beta quantiles.
+
+\input{tables/finite_power.tex}
+
+Table~\ref{tab:finite} uses $n=4m$ and $\delta=0.05$, for which the limiting
+power is $0.981684$. KL power remains near $0.909$ at $m=256$ and $1024$:
+one-fast-observation outcomes are not yet certifiable. On the displayed
+grid the exact method approaches the limit by $m=1024$, and KL by $4096$.
+These calculations quantify finite-size constants rather than a uniform
+convergence threshold. Results for $b\in\{0.5,1,2,4,8\}$ accompany the study.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/finite_power.pdf}
+\caption{Certification power for the rare-fast family at $n=m$ and
+$n=4m$, with $\delta=0.05$. Curves are computed binomial sums.
+The dashed lines give the KL/exact limits $1-e^{-b}$.
+The DKW curve corresponds to the specified absolute-error construction.}
+\label{fig:finite}
+\end{figure}
+\FloatBarrier
+
+\section{Computational methodology}\label{sec:experiments}
+
+\subsection{Matched runtime populations}
+
+The matched study uses $D=120$, cutoff spacing $2$, overheads
+$c\in\{0,2,8\}$, sample sizes $n\in\{50,200,1000,5000\}$, and
+$\delta=0.05$. There are $1{,}000$ independent pilot replications for
+each analytic population and sample size, and $300$ for random-walk
+search. Pilot observations are shared across methods and overheads.
+Each method has $99{,}600$ decision cells, correlated across these
+comparisons.
+
+The analytic laws are:
+\begin{enumerate}
+\item exponential, mean $40$;
+\item Weibull, shape $0.6$, scale $40$;
+\item Weibull, shape $1.6$, scale $80$;
+\item lognormal, log-mean $3.5$, log-standard-deviation $1.3$;
+\item lognormal with log-mean $3$ and log-standard-deviation $1$,
+shifted by $15$;
+\item a $0.2/0.8$ mixture of exponentials with means $5$ and $200$;
+\item a two-point law with mass $0.02$ at $2$ and mass $0.98$ at $240$;
+\item deterministic runtime $80$.
+\end{enumerate}
+The Weibull convention is $F(t)=1-\exp[-(t/\text{scale})^{\text{shape}}]$.
+
+Random-walk search starts at node $0$ and first targets node $2$.
+It chooses a neighbor uniformly at each step. Edges $0$--$1$--$2$
+form a short branch; edge $0$--$3$ leads to a complete subgraph on
+nodes $3,\ldots,11$. Actual walks supply pilot observations, and an
+absorbing 12-state transition matrix gives the population CDF.
+Restart returns to node $0$ with fresh randomness.
+
+Analytic CDFs and the transition matrix provide exact policy values and
+finite-family oracles. We evaluate selected-policy probability, regret,
+harmful selection, simultaneous coverage, gain-bound exceedances, and
+pilot work. A gain-bound exceedance means that the reported lower bound
+exceeds the actual gain; it is distinct from selecting a harmful policy.
+
+\subsection{WalkSAT implementation and configurations}\label{sec:walksat}
+
+We use SATLIB instance \texttt{uf50-01}, a uniform random 3-SAT formula
+with 50 variables and 218 clauses \citep{satlib}. The SKC-style WalkSAT
+implementation initializes an assignment uniformly, chooses an
+unsatisfied clause uniformly, and flips a uniformly chosen zero-break
+variable when one exists. Otherwise it flips a uniformly chosen clause
+variable with probability $q$, or a uniformly chosen minimum-break
+variable. Every reported solution is checked against the full formula.
+There are no internal restarts or retained clauses.
+
+One work tick represents initialization, and each subsequent tick
+represents one flip. Thus $D=512$ permits at most 511 flips in an attempt.
+Restart penalties are sensitivity parameters in work ticks rather than
+measured wall-clock costs. Cutoffs are spaced by 8 ticks.
+
+The non-beneficial configuration uses $q=0.5$,
+$n\in\{50,200,1000\}$, 100 pilot replications per $n$, and
+$c\in\{0,8,32\}$. It comprises $125{,}000$ learning runs,
+$50{,}000$ independent full-run reference observations, and
+$5{,}000$ direct deployments for each of 96 selected policies and
+baselines: $655{,}000$ runs in total.
+
+The beneficial configuration was selected following exploratory
+screening. We evaluated $q\in\{0,0.01,0.05,0.1,0.2,0.5\}$ using
+$10{,}000$ independent full runs per value. At $c=8$, the respective
+baseline/best-grid success estimates were
+$0.0937/0.3025$, $0.1502/0.3034$, $0.2755/0.3441$,
+$0.3588/0.4111$, $0.4915/0.5018$, and $0.6410/0.6410$.
+The initial largest-estimated-gain criterion favored zero noise.
+We excluded that case because termination with probability one was not
+assured. After inspecting the screen, we chose $q=0.05$ for independent
+confirmation in a regime with baseline success near $0.276$.
+This was a post-screen choice rather than the maximizer of the original
+criterion; the favorable $q=0.01$ candidate and all other screening
+observations are included in the data.
+
+For $q=0.05$, we fix $c=8$ and use 100 pilot replications at each
+$n\in\{50,200,1000,5000\}$, totaling $625{,}000$ learning runs.
+A separate $100{,}000$ full-run sample supplies the reference CDF.
+Before observing deployment outcomes, we fix the 38 distinct selected
+policies and baseline and then collect $10{,}000$ independent
+deployments per policy. This confirmation comprises $1{,}105{,}000$
+runs, separate from the $60{,}000$ screening runs.
+Screening, learning, reference, and deployment seed ranges are disjoint,
+as are the two solver configurations.
+
+\subsection{Independent evaluation and uncertainty}\label{sec:uncertainty}
+
+Reference CDF intervals use simultaneous exact-binomial bounds over the
+64 queries with familywise error $0.01$. Their product transformations
+give simultaneous reference policy intervals. Direct deployment
+intervals use a separate exact-binomial family with error $0.01$,
+conditional on the policies fixed before evaluation. The two families
+jointly cover with probability at least $0.98$.
+
+Reference oracle values are estimates. If
+$P^-_j,P^+_j$ are reference policy endpoints, valid regret endpoints
+are $\pos{\max_kP^-_k-P^+_j}$ and $\max_kP^+_k-P^-_j$.
+These bounds and the reference values are averaged over the observed
+training selection frequencies.
+
+Let $w_j$ be the fraction of training trials selecting policy $j$,
+and let $[\underline p_j,\overline p_j]$ be the simultaneous
+direct-deployment interval. The mean held-out gain estimate and its
+interval are
+\begin{align}
+\widehat g&=\sum_{j\ne0}w_j(\widehat p_j-\widehat p_0),\label{eq:evalgain}\\
+[\underline g,\overline g]
+&=\left[
+\sum_{j\ne0}w_j(\underline p_j-\overline p_0),
+\ \sum_{j\ne0}w_j(\overline p_j-\underline p_0)
+\right].\label{eq:gaininterval}
+\end{align}
+The baseline weight cancels exactly. Repeated selections share the same
+held-out policy estimates. Conditional standard errors consequently use
+squared weights; for $N_e$ independent deployments per policy,
+\begin{equation}\label{eq:gainse}
+\widehat{\operatorname{se}}(\widehat g)^2=
+\frac{1}{N_e}\left[
+\sum_{j\ne0}w_j^2\widehat p_j(1-\widehat p_j)
++(1-w_0)^2\widehat p_0(1-\widehat p_0)
+\right].
+\end{equation}
+Intervals \eqref{eq:gaininterval} describe deployment uncertainty
+conditional on the observed training selections, rather than uncertainty
+over new training samples.
+
+\section{Results}\label{sec:results}
+
+\subsection{Matched confidence constructions}
+
+Table~\ref{tab:matched} reports the average selected-policy success at
+$n=1000,c=2$. The underlying policy values are exact; their averages
+depend on the sampled training observations.
+
+\input{tables/matched.tex}
+
+Across $99{,}600$ decision cells per method, empirical selection makes
+$6{,}789$ harmful choices. DKW, KL, exact-grid and Berk--Jones make
+zero harmful choices in this study. Their gain-bound exceedance counts
+are $3,0,2,1$, respectively, and their lowest observed cellwise
+simultaneous policy coverages are $0.9667$, $0.9960$, $0.9830$,
+and $0.9850$. These totals describe correlated comparisons, not
+independent Bernoulli validation trials.
+
+The rare-fast population illustrates the role of tail sensitivity.
+At $n=1000,c=2$, KL, exact-grid and Berk--Jones select the family
+oracle in every replication, achieving success $0.4545$.
+DKW always retains baseline success $0.0200$.
+Thus a tail-sensitive global band resolves the same small probabilities
+as the local binomial constructions.
+
+For the lognormal population at these settings, DKW selects restarts in
+$0.522$ of trials, compared with $0.132$ for KL, $0.484$ for exact-grid,
+and $0.433$ for Berk--Jones. Their mean success probabilities are
+$0.8757$, $0.8483$, $0.8730$, and $0.8694$, respectively.
+The relative performance changes with the runtime population, as
+shown by the regret comparison in Figure~\ref{fig:matched}.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/matched_regret.pdf}
+\caption{Mean finite-family regret at $n=1000$ and restart penalty
+$c=2$ work ticks. Methods use matched pilot observations; known
+population CDFs supply policy values. There are 1,000 training
+replications per analytic population and 300 for random-walk search.}
+\label{fig:matched}
+\end{figure}
+\FloatBarrier
+
+\subsection{Non-beneficial and beneficial solver configurations}
+
+At $q=0.5$, the independent reference baseline estimate is $0.63422$.
+Every confidence procedure, including Berk--Jones, selects baseline
+in all 100 trials at each tested sample size and overhead.
+The reference intervals leave small improvements unresolved.
+For $c=8,n=50$, empirical selection restarts in 58 trials and yields
+mean direct success $0.6008$, versus $0.6358$ for baseline.
+Twenty selected choices have direct upper intervals below the
+baseline lower interval.
+
+At $q=0.05$, the reference baseline is $0.27599$ and the best
+reference grid estimate is $0.35204$, at cutoff 120.
+Direct baseline success is $0.2756$.
+All confidence procedures retain baseline in every trial at
+$n\leq1000$. At $n=5000$, each produces independently confirmed
+positive mean gain (Table~\ref{tab:solver}).
+
+\input{tables/solver.tex}
+
+Exact-grid certification selects restarts in 97 trials, with mean
+direct success $0.345235$ and gain interval
+$[0.036816,0.102326]$.
+Berk--Jones selects restarts in 96 trials, with mean success
+$0.344246$ and gain interval $[0.036168,0.100997]$.
+The selection frequencies and held-out gains are shown in
+Figure~\ref{fig:solver}.
+
+All 38 direct-deployment intervals overlap their policy predictions
+from the independent reference CDF bands. Independent trajectory
+checks recompute break scores and replay 50 full runs and 20
+multiple-attempt deployments, including residual-budget accounting;
+all checked outcomes agree. At $q=0.5$, the parameterized solver also
+reproduces 1,000 outcomes from the fixed-noise implementation exactly.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/solver_confirmation.pdf}
+\caption{Selection frequencies and held-out gains in the
+exploratorily selected $q=0.05$ configuration, with $D=512,c=8$
+work ticks. Shading gives the conditional simultaneous-deployment
+gain envelopes for empirical, exact-grid, and Berk--Jones selection.
+In the $q=0.5$ configuration every confidence procedure retains
+baseline at $n=50,200,1000$.}
+\label{fig:solver}
+\end{figure}
+\FloatBarrier
+
+\section{Pilot expenditure and repeated deployment}\label{sec:cost}
+
+Let $S(t)=1-F(t)$ and $A(t)=\E[\min\{T,t\}]$.
+Expected deployment work under schedule $s$ is
+\begin{equation}\label{eq:cost}
+C_F(s)=\sum_{j=1}^{m(s)}
+\left[\prod_{i<j}S(t_i)\right]
+\left[A(t_j)+c\ind\{j>1\}\right].
+\end{equation}
+The probability of reaching attempt $j$ multiplies both its runtime
+and the restart penalty paid before it starts.
+For continuous time, $A(t)=\int_0^tS(u)\,du$; for positive
+integer runtimes, $A(t)=\sum_{u=0}^{t-1}S(u)$.
+
+Let $H$ be expected pilot work, and let $\bar p,\bar C$ denote
+the selected policy's success probability and deployment work
+averaged over training samples. Write $p_0=F(D)$ and
+$C_0=C_F(s_0)$. For $K$ repeated deployments, total expected
+work per expected completion is
+\begin{equation}\label{eq:ratio}
+\frac{H+K\bar C}{K\bar p}.
+\end{equation}
+This is a ratio of expectations. If $p_0>0$, $\bar p>0$ and
+$\bar p C_0/p_0-\bar C>0$, it improves the baseline ratio
+$C_0/p_0$ precisely when
+\begin{equation}\label{eq:breakeven}
+K>\frac{H}{\bar p C_0/p_0-\bar C}.
+\end{equation}
+Reducing total expected work is a different criterion: it requires
+$\bar C<C_0$ and $K>H/(C_0-\bar C)$.
+
+\input{tables/cost.tex}
+
+Table~\ref{tab:cost} and Figure~\ref{fig:cost} quantify pilot work
+and ratio crossovers in three known-CDF populations.
+For the $q=0.05$ solver at $n=5000$, the estimated crossover is
+approximately $18{,}010$ repeats for exact-grid certification and
+$18{,}269$ for Berk--Jones. These are descriptive estimates
+including actual pilot expenditure, not confidence bounds for
+net savings.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/pilot_cost.pdf}
+\caption{Pilot work and estimated crossovers in work per expected
+completion at $n=1000,c=2$. Pilot work is measured in units of the
+deployment deadline $D=120$; the right panel gives the number of
+repeated deployments needed to offset training cost. Both axes
+are logarithmic. Exact-grid and Berk--Jones share pilot observations.}
+\label{fig:cost}
+\end{figure}
+\FloatBarrier
+
+\section{Discussion}\label{sec:discussion}
+
+The results separate validity, statistical power, and computational
+value. Simultaneous inference controls selection error over a
+declared schedule family, but certification requires an identifiable
+baseline and sufficiently precise bounds. The rare-fast example
+shows how the confidence construction changes sample requirements;
+its finite-power calculations also show why an asymptotic
+sample-order result can be an inaccurate moderate-size approximation.
+The matched experiments establish the practical relevance of
+tail sensitivity while showing population-dependent differences
+between confidence constructions.
+
+The solver experiments demonstrate both responses expected of a
+baseline-relative procedure: retaining a well-performing baseline
+when no restart advantage is resolved, and certifying a beneficial
+restart once sufficient pilot information is available. The
+beneficial configuration was selected after exploratory observations,
+with independent confirmation conditional on that selected runtime
+population. The study covers one SAT instance, two confirmed
+noise settings, a single deadline, and finite cutoff grids.
+It does not establish performance across a class of SAT instances.
+Observations censored at $D$ characterize deadline behavior,
+not an asymptotic heavy-tail law.
+
+The probability guarantees assume iid fresh attempts from the pilot
+population. State retention, dependent attempts, runtime drift,
+adaptive sampling, or selecting the most favorable confidence
+method requires further analysis. Direct-evaluation intervals
+are conditional on the observed training selections and are
+separate from the training certificates.
+
+Pilot work can dominate the benefit of a learned policy.
+The SAT formula is a repeatable stochastic benchmark: in a
+one-shot application, a successful pilot already supplies a
+satisfying assignment. The large reuse crossovers therefore
+describe stable repeated workloads, rather than a strategy for
+solving that formula once. Transporting learned policies across
+instances would require a corresponding population model and
+validation.
+
+\section{Conclusions}\label{sec:conclusion}
+
+Finite-sample deadline restart certification can be implemented by
+propagating simultaneous runtime-CDF bounds to a family of
+schedules and comparing their lower values with an upper bound
+for no restart. Complete censoring before the deadline prevents
+useful distribution-free certification of strict improvement.
+For a rare-fast runtime family, local binomial certificates attain
+a linear sample order, whereas the specified DKW certificate has
+a quadratic obstruction. Exact finite-sample calculations quantify
+the constants and the slow approach to limiting power.
+
+The computational comparison shows that global tail-sensitive
+Berk--Jones inference can resolve rare-fast improvements, and
+that the relative performance of the confidence constructions
+depends on the runtime population. Independent WalkSAT evaluation
+confirms useful certified improvement in an exploratorily selected
+configuration while retaining a non-beneficial control.
+Accounting for pilot expenditure identifies the repeated-deployment
+conditions under which these statistical gains become
+computationally worthwhile.
+
+\section*{Declarations}
+
+\paragraph{Data and code availability.}
+The data and code underlying this study are provided in the
+accompanying reproducibility repository. It contains an attributed,
+checksum-verified download procedure for the SATLIB instance,
+solver and analysis sources, dependency
+specifications, seed conventions, runtime observations,
+calibration samples, policy decisions, numerical summaries,
+and figure-generation code. Integrity manifests and numerical
+reproduction records are included.
+
+\paragraph{AI assistance.}
+OpenAI Codex assisted with literature analysis, mathematical
+derivations, software development, experiment execution,
+data analysis, and manuscript drafting. Anthropic Claude
+provided AI-assisted critical appraisal. Outputs were checked
+through source comparisons, mathematical verification,
+automated tests, independent solver-trajectory checks, and
+numerical reproduction. The author(s) are responsible for
+the scientific content and conclusions.
+
+\Needspace{5\baselineskip}
+\noindent\textbf{Funding.}
+\textit{[Author(s) to supply the funding statement.]}
+\par\noindent\textbf{Competing interests.}
+\textit{[Author(s) to supply the competing-interest declaration.]}
+\par\noindent\textbf{Author contributions.}
+\textit{[Author(s) to supply the contribution statement.]}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{Proofs and auxiliary details}\label{app:proofs}
+
+\subsection{Simultaneous inference and exact-binomial nesting}
+
+For a Bernoulli mean $p$ and $x>p$, exponential Markov
+inequality gives
+\[
+\Prb\{\widehat F_n\geq x\}
+\leq\inf_{\lambda>0}
+[(1-p)+pe^\lambda]^n e^{-\lambda nx}
+=e^{-n\kl(x,p)}.
+\]
+The lower-tail argument uses $\lambda<0$. Inverting each
+tail at $e^{-a_G}$ and taking a union bound over the $2G$
+tails proves the KL grid guarantee.
+
+For a count $k$, the exact upper-tail probability is increasing
+in $p$ below $k/n$ and is bounded by
+$e^{-n\kl(k/n,p)}$. At the lower KL endpoint this bound is
+$\alpha$, so the exact lower endpoint is no smaller.
+The upper-endpoint argument is analogous. Endpoint counts
+$k=0,n$ follow from their limiting conventions.
+Monotone tightening preserves every CDF covered by the
+original simultaneous intervals.
+
+Equation~\eqref{eq:value} is increasing in each queried CDF
+value, proving \eqref{eq:policyband}. Subtracting $U_n(D)$
+proves \eqref{eq:certifiedgain}, and maximizing the upper
+policy value proves \eqref{eq:regretband}. Exact-grid nesting
+in KL intervals increases every lower policy value and
+decreases the baseline upper endpoint, proving the gain-bound
+and positive-certification ordering.
+
+\subsection{Proof of Proposition~\ref{prop:censor}}
+
+Fix $F$. Construct $F^\ast$ that agrees with $F$ at every
+$t\leq C$ and places all remaining mass at $D$.
+The pilot observation law is identical under $F$ and $F^\ast$.
+Under $F^\ast$, baseline success is one and strict improvement
+is impossible. Uniform validity therefore bounds certification
+probability under $F^\ast$ by $\delta$. Equality of observed
+laws gives the same bound under $F$. Independent internal
+randomization can be coupled identically under the two laws.
+\qed
+
+\subsection{Proof of Proposition~\ref{prop:dkw}}
+
+A positive DKW certificate requires
+$L_n(1)>0$, hence $K/n>\epsilon_n$.
+Since $\E[K/n]=1/m$, Markov's inequality gives
+$\Prb\{K/n>\epsilon_n\}\leq1/(m\epsilon_n)$.
+Substitution of \eqref{eq:dkw} and the trivial probability
+cap at one yield \eqref{eq:dkwpower}.
+\qed
+
+\subsection{Proof of Proposition~\ref{prop:limit}}
+
+Put $a=\log(4/\delta)$ and condition on $K=k\geq1$ fixed.
+For $p=y/n$,
+\[
+n\kl(k/n,y/n)\longrightarrow k\log(k/y)+y-k,
+\]
+uniformly on compact subintervals of $y>0$.
+The limit decreases strictly from infinity to zero on
+$(0,k)$ and increases strictly from zero to infinity on
+$(k,\infty)$. Hence the rescaled KL endpoints converge
+to roots $y_->0$ and $y_+<\infty$.
+It follows that $mL_n(1)\to y_-/b$, whereas $U_n(D)\to0$.
+The lower restart probability tends to
+$1-\exp(-y_-/b)>0$, so the certificate is eventually positive
+on this count outcome.
+
+For the exact intervals, binomial tails at $p=y/n$
+converge to $\Poi(y)$ tails. With $\alpha=\delta/4$,
+the limiting lower rescaled endpoint solves
+$\Prb\{\Poi(y)\geq k\}=\alpha$ and is positive.
+The upper rescaled endpoint solves
+$\Prb\{\Poi(y)\leq k\}=\alpha$ and is finite.
+The same restart-versus-baseline conclusion follows.
+
+For $K=0$, both methods have lower endpoint zero and cannot
+certify. Since $K$ converges in law to $\Poi(b)$, first
+restrict to a finite set of positive counts, apply the
+conditional conclusions, and then let the truncation increase.
+The limiting power is $\Prb\{\Poi(b)\geq1\}=1-e^{-b}$.
+\qed
+
+The implementation uses gain $>\gamma$ rather than exact
+positivity. At the displayed $b$ and $\delta$, the limiting
+positive-count gaps exceed the numerical guard. The theorem
+itself is an exact-arithmetic statement.
+
+\subsection{Proof of Proposition~\ref{prop:lower}}
+
+Under the null population $T=2m$ surely, both policies have
+success zero and all pilot runs are censored at $D$.
+Let $r\leq\delta$ be the probability of certification on
+this constant dataset, including internal randomization.
+Under \eqref{eq:rarefamily}, the same dataset occurs with
+probability $(1-1/m)^n$.
+Even granting certification on every other dataset yields
+power at most $1-(1-r)(1-1/m)^n$, which gives
+\eqref{eq:infolower}. If $n=o(m)$, this upper bound tends
+to at most $\delta$, proving the sample-order necessity.
+\qed
+
+\subsection{Finite-sample Berk--Jones calibration}\label{app:calibration}
+
+Let $H_n$ be the continuous CDF of the uniform-process
+statistic \eqref{eq:bjstat}, and let $q_\ast$ be its
+$(1-\widetilde\delta)$ quantile.
+The event that the $r$th order statistic of $M$ independent
+calibration draws lies below $q_\ast$ requires at least $r$
+draws below that quantile. Its probability is
+$\Prb\{\Bin(M,1-\widetilde\delta)\geq r\}$, bounded by
+$\eta/J$ in \eqref{eq:calrank}. A union bound over the
+$J$ sample sizes gives a common calibration event of
+probability at least $1-\eta$.
+
+Conditional on this event, each independent uniform pilot
+has failure probability at most $\widetilde\delta$.
+For arbitrary $F$, couple observations as generalized
+$F$-inverses of uniforms. At every query,
+$\widehat F_n(t)=G_n(F(t))$, so the queried statistic is
+no larger than the full uniform supremum. This includes
+atomic $F$ and administrative censoring at $D$ for queries
+at or below $D$. The unconditional pilot failure is
+bounded by $\widetilde\delta+\eta=0.05$.
+This is a per-pilot guarantee and does not imply
+simultaneous coverage over all reported replications.
+
+\end{document}

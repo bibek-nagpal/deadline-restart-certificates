@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Private research release. Individual author names must be supplied before public citation; this collective project attribution is provisional."
+title: "Finite-sample certificates for deadline restart decisions"
+type: software
+version: "0.1.0"
+authors:
+  - name: "Deadline restart certificates project"
+abstract: "Finite-sample deadline restart certification: identifiability, statistical power, pilot costs, and reproducible solver evaluations. Unpublished manuscript."
+keywords:
+  - stochastic restart
+  - finite-sample inference
+  - deadline completion
+  - reproducible research

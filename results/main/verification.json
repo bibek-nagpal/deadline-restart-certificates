@@ -1,0 +1,10 @@
+{
+  "independent_noise_005_trajectories": 50,
+  "original_noise_half_replayed_runs": 1000,
+  "independent_multi_attempt_deployments": 20,
+  "disjoint_actual_runs_old_screen_confirmation": 1820000,
+  "positive_certified_decisions_reconstructed": 1600,
+  "positive_reference_direct_interval_overlap": 38,
+  "gain_intervals_and_baseline_cost_identities": true,
+  "finite_calibration_tolerance_bounds": true
+}

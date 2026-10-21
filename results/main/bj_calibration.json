@@ -1,0 +1,64 @@
+{
+  "method": "two-sided global Berk-Jones/Owen",
+  "delta": 0.05,
+  "total_calibration_error": 0.001,
+  "guarantee": "With probability >=1-eta over calibration, all stored thresholds have conditional coverage >=1-(delta-eta). For each independent pilot sample, unconditional failure <=delta. This does not assert joint coverage over all pilot replications.",
+  "config": {
+    "seed": 20261101,
+    "sample_sizes": [
+      50,
+      200,
+      1000,
+      5000
+    ],
+    "replications": 50000,
+    "total_error": 0.001,
+    "validation_replications": 10000
+  },
+  "thresholds": [
+    {
+      "n": 50,
+      "critical": 5.280700287924902,
+      "rank": 47717,
+      "calibration_replications": 50000,
+      "conditional_tail_target": 0.049,
+      "per_n_calibration_error": 0.00025,
+      "binomial_rank_failure_bound": 0.0002466336581449134,
+      "independent_validation_coverage": 0.955,
+      "validation_replications": 10000
+    },
+    {
+      "n": 200,
+      "critical": 5.608994686092594,
+      "rank": 47717,
+      "calibration_replications": 50000,
+      "conditional_tail_target": 0.049,
+      "per_n_calibration_error": 0.00025,
+      "binomial_rank_failure_bound": 0.0002466336581449134,
+      "independent_validation_coverage": 0.9559,
+      "validation_replications": 10000
+    },
+    {
+      "n": 1000,
+      "critical": 5.914040591941647,
+      "rank": 47717,
+      "calibration_replications": 50000,
+      "conditional_tail_target": 0.049,
+      "per_n_calibration_error": 0.00025,
+      "binomial_rank_failure_bound": 0.0002466336581449134,
+      "independent_validation_coverage": 0.9543,
+      "validation_replications": 10000
+    },
+    {
+      "n": 5000,
+      "critical": 6.1372214238994465,
+      "rank": 47717,
+      "calibration_replications": 50000,
+      "conditional_tail_target": 0.049,
+      "per_n_calibration_error": 0.00025,
+      "binomial_rank_failure_bound": 0.0002466336581449134,
+      "independent_validation_coverage": 0.9556,
+      "validation_replications": 10000
+    }
+  ]
+}

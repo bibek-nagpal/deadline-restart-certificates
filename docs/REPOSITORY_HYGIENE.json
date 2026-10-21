@@ -1,0 +1,11 @@
+{
+  "files_scanned_before_hygiene_record": 347,
+  "bytes_scanned_before_hygiene_record": 65065811,
+  "largest_file": "results/main/solver_positive/learning.csv",
+  "largest_file_bytes": 19816474,
+  "sensitive_pattern_scan": "passed; no detected matches",
+  "third_party_input_included": false,
+  "temporary_binaries_caches_or_internal_histories_included": false,
+  "public_release_authorized": false,
+  "license_assigned": false
+}

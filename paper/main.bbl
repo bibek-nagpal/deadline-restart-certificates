@@ -1,0 +1,134 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Belan(2018)]{belan2018}
+Sergey Belan.
+\newblock Restart could optimize the probability of success in a {Bernoulli}
+  trial.
+\newblock \emph{Physical Review Letters}, 120:\penalty0 080601, 2018.
+\newblock \doi{10.1103/PhysRevLett.120.080601}.
+
+\bibitem[Berk and Jones(1979)]{berk1979}
+Robert~H. Berk and Douglas~H. Jones.
+\newblock Goodness-of-fit test statistics that dominate the {Kolmogorov}
+  statistics.
+\newblock \emph{Zeitschrift f{\"u}r Wahrscheinlichkeitstheorie und Verwandte
+  Gebiete}, 47:\penalty0 47--59, 1979.
+\newblock \doi{10.1007/BF00533250}.
+
+\bibitem[Cayci et~al.(2025)Cayci, Zheng, and Eryilmaz]{cayci2025}
+Semih Cayci, Yilin Zheng, and Atilla Eryilmaz.
+\newblock Budgeted-bandits with controlled restarts with applications in
+  learning and computing.
+\newblock \emph{Transactions on Machine Learning Research}, 2025.
+\newblock URL \url{https://openreview.net/forum?id=lvb5qDAa4B}.
+
+\bibitem[Clopper and Pearson(1934)]{clopper1934}
+C.~J. Clopper and E.~S. Pearson.
+\newblock The use of confidence or fiducial limits illustrated in the case of
+  the binomial.
+\newblock \emph{Biometrika}, 26\penalty0 (4):\penalty0 404--413, 1934.
+\newblock \doi{10.1093/biomet/26.4.404}.
+
+\bibitem[D{\"u}mbgen and Wellner(2023)]{duembgen2023}
+Lutz D{\"u}mbgen and Jon~A. Wellner.
+\newblock A new approach to tests and confidence bands for distribution
+  functions.
+\newblock \emph{The Annals of Statistics}, 51\penalty0 (1):\penalty0 260--289,
+  2023.
+\newblock \doi{10.1214/22-AOS2249}.
+
+\bibitem[Gomes et~al.(2000)Gomes, Selman, Crato, and Kautz]{gomes2000}
+Carla~P. Gomes, Bart Selman, Nuno Crato, and Henry Kautz.
+\newblock Heavy-tailed phenomena in satisfiability and constraint satisfaction
+  problems.
+\newblock \emph{Journal of Automated Reasoning}, 24:\penalty0 67--100, 2000.
+\newblock \doi{10.1023/A:1006314320276}.
+
+\bibitem[Hoos and St{\"u}tzle(1998)]{hoos1998}
+Holger~H. Hoos and Thomas St{\"u}tzle.
+\newblock Evaluating {Las Vegas} algorithms---pitfalls and remedies.
+\newblock In \emph{Proceedings of the Fourteenth Conference on Uncertainty in
+  Artificial Intelligence}, pages 238--245, 1998.
+\newblock URL \url{https://arxiv.org/abs/1301.7383}.
+
+\bibitem[Hoos and St{\"u}tzle(n.d.)]{satlib}
+Holger~H. Hoos and Thomas St{\"u}tzle.
+\newblock {SATLIB}: Benchmark problems.
+\newblock Online benchmark repository, n.d.
+\newblock URL \url{https://www.cs.ubc.ca/~hoos/SATLIB/benchm.html}.
+\newblock Uniform random 3-SAT collection, instance uf50-01. Accessed 20
+  October 2026.
+
+\bibitem[Hutter et~al.(2011)Hutter, Hoos, and Leyton-Brown]{hutter2011}
+Frank Hutter, Holger Hoos, and Kevin Leyton-Brown.
+\newblock Bayesian optimization with censored response data.
+\newblock In \emph{NIPS Workshop on Bayesian Optimization, Sequential
+  Experimental Design, and Bandits}, 2011.
+\newblock URL
+  \url{https://www.cs.ubc.ca/~hutter/papers/11-NIPS-workshop-BO-with-censoring.pdf}.
+
+\bibitem[Lorenz(2016)]{lorenz2016}
+Jan-Hendrik Lorenz.
+\newblock Completion probabilities and parallel restart strategies under an
+  imposed deadline.
+\newblock \emph{PLOS ONE}, 11\penalty0 (10):\penalty0 e0164605, 2016.
+\newblock \doi{10.1371/journal.pone.0164605}.
+
+\bibitem[Luby et~al.(1993)Luby, Sinclair, and Zuckerman]{luby1993}
+Michael Luby, Alistair Sinclair, and David Zuckerman.
+\newblock Optimal speedup of {Las Vegas} algorithms.
+\newblock \emph{Information Processing Letters}, 47\penalty0 (4):\penalty0
+  173--180, 1993.
+\newblock \doi{10.1016/0020-0190(93)90029-9}.
+
+\bibitem[Massart(1990)]{massart1990}
+Pascal Massart.
+\newblock The tight constant in the {Dvoretzky--Kiefer--Wolfowitz} inequality.
+\newblock \emph{The Annals of Probability}, 18\penalty0 (3):\penalty0
+  1269--1283, 1990.
+\newblock \doi{10.1214/aop/1176990746}.
+
+\bibitem[Owen(1995)]{owen1995}
+Art~B. Owen.
+\newblock Nonparametric likelihood confidence bands for a distribution
+  function.
+\newblock \emph{Journal of the American Statistical Association}, 90\penalty0
+  (430):\penalty0 516--521, 1995.
+\newblock \doi{10.1080/01621459.1995.10476543}.
+
+\bibitem[Streeter et~al.(2007)Streeter, Golovin, and Smith]{streeter2007}
+Matthew Streeter, Daniel Golovin, and Stephen~F. Smith.
+\newblock Restart schedules for ensembles of problem instances.
+\newblock In \emph{Proceedings of the Twenty-Second AAAI Conference on
+  Artificial Intelligence}, pages 1204--1210, 2007.
+\newblock URL \url{https://cdn.aaai.org/AAAI/2007/AAAI07-191.pdf}.
+
+\bibitem[Thomas et~al.(2015)Thomas, Theocharous, and Ghavamzadeh]{thomas2015}
+Philip Thomas, Georgios Theocharous, and Mohammad Ghavamzadeh.
+\newblock High confidence policy improvement.
+\newblock In \emph{Proceedings of the 32nd International Conference on Machine
+  Learning}, volume~37 of \emph{Proceedings of Machine Learning Research},
+  pages 2380--2388, 2015.
+\newblock URL \url{https://proceedings.mlr.press/v37/thomas15.html}.
+
+\bibitem[van Moorsel and Wolter(2004)]{moorsel2004}
+Aad van Moorsel and Katinka Wolter.
+\newblock Making deadlines through restart.
+\newblock In \emph{Proceedings of the 12th GI/ITG Conference on Measuring,
+  Modelling and Evaluation of Computer and Communication Systems}, pages
+  155--160. VDE Verlag, 2004.
+\newblock URL \url{https://cst-pub.imp.fu-berlin.de/Moorsel04a.html}.
+
+\bibitem[Wolter(2010)]{wolter2010}
+Katinka Wolter.
+\newblock Meeting deadlines through restart.
+\newblock In \emph{Stochastic Models for Fault Tolerance}, chapter~5, pages
+  95--115. Springer, 2010.
+\newblock \doi{10.1007/978-3-642-11257-7_5}.
+
+\end{thebibliography}

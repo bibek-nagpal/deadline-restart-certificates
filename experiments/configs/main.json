@@ -1,0 +1,99 @@
+{
+  "delta": 0.05,
+  "methods": [
+    "plugin",
+    "dkw",
+    "kl",
+    "cp",
+    "bj"
+  ],
+  "bj_calibration": {
+    "seed": 20261101,
+    "sample_sizes": [
+      50,
+      200,
+      1000,
+      5000
+    ],
+    "replications": 50000,
+    "total_error": 0.001,
+    "validation_replications": 10000
+  },
+  "screening": {
+    "noise_rationals": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        100
+      ],
+      [
+        1,
+        20
+      ],
+      [
+        1,
+        10
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "runs_per_noise": 10000,
+    "seed_start": 10000000000,
+    "selection_overhead": 8,
+    "origin": "Exploratory noise screen; the initial maximum-gain rule selected zero noise. All six candidates are retained.",
+    "confirmed_noise": [
+      1,
+      20
+    ],
+    "confirmation_selection": "Post-screen choice: zero noise was excluded because a proper runtime law was not assured. Noise 1/20 was selected as a beneficial moderate-baseline regime (screen baseline .2755); noise 1/100 was also favorable but not confirmed. Confirmation streams are independent of all screen observations. Workload selection is exploratory, not prospective."
+  },
+  "positive_solver": {
+    "instance": "data/cache/uf50-01.cnf",
+    "deadline": 512,
+    "cutoff_step": 8,
+    "overheads": [
+      8
+    ],
+    "sample_sizes": [
+      50,
+      200,
+      1000,
+      5000
+    ],
+    "replications": 100,
+    "reference_runs": 100000,
+    "deployment_runs_per_policy": 10000,
+    "evaluation_delta": 0.01,
+    "learning_seed_start": 20000000000,
+    "reference_seed_start": 30000000000,
+    "deployment_seed_start": 40000000000
+  },
+  "negative_bj_evaluation_seed_start": 50000000000,
+  "finite_power": {
+    "b_values": [
+      0.5,
+      1,
+      2,
+      4,
+      8
+    ],
+    "attempt_counts": [
+      16,
+      64,
+      256,
+      1024,
+      4096,
+      16384,
+      65536
+    ]
+  }
+}

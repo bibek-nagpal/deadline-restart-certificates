@@ -1,0 +1,3 @@
+model,censor_time,deadline,fast_probability,fast_time,slow_time,no_restart,restart,gain
+slow_after_deadline,2,10,0.2,1,20.0,0.2,0.6723199999999998,0.4723199999999998
+slow_before_deadline,2,10,0.2,1,8.0,1.0,0.6723199999999998,-0.3276800000000002

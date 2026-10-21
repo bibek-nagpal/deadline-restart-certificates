@@ -1,0 +1,39 @@
+{
+  "seed": 20261021,
+  "delta": 0.05,
+  "methods": [
+    "plugin",
+    "dkw",
+    "kl",
+    "cp"
+  ],
+  "reuse_original_pilots": true,
+  "solver": {
+    "instance": "data/cache/uf50-01.cnf",
+    "deadline": 512,
+    "cutoff_step": 8,
+    "overheads": [
+      0,
+      8,
+      32
+    ],
+    "sample_sizes": [
+      50,
+      200,
+      1000
+    ],
+    "replications": 100,
+    "reference_runs": 50000,
+    "deployment_runs_per_policy": 5000,
+    "evaluation_delta": 0.01,
+    "noise_probability": 0.5,
+    "notes": "Frozen before solver runtime inspection. First listed SATLIB uf50-218 instance; no runtime-based instance selection. Tick count is flips+1. Learning, reference and deployment seed namespaces are disjoint. Deadline is logical work, not wall-clock time."
+  },
+  "reuse_counts": [
+    1,
+    10,
+    100,
+    1000,
+    10000
+  ]
+}

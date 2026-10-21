@@ -1,0 +1,51 @@
+{
+  "seed": 20261020,
+  "deadline": 120,
+  "cutoff_step": 2,
+  "overheads": [
+    0,
+    2,
+    8
+  ],
+  "sample_sizes": [
+    50,
+    200,
+    1000,
+    5000
+  ],
+  "replications": 1000,
+  "delta": 0.05,
+  "methods": [
+    "plugin",
+    "dkw",
+    "kl"
+  ],
+  "scaling_attempt_counts": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "scaling_sample_sizes": [
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768,
+    65536,
+    131072,
+    262144
+  ],
+  "notes": "Frozen before the first main experiment. Eight analytic models and one explicit random-walk search on a fixed graph are declared in models.py. Search uses 300 pilot replications; analytic models use 1000. Pilot samples are paired across methods and overheads, independent across (model,n). Scaling powers are deterministic binomial sums."
+}
