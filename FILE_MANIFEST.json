@@ -160,12 +160,12 @@
       "sha256": "2b3dc317a8cdbcaecb5120d42e537e4c5bebe2228599dc2acd8ae93fdaca26c1"
     },
     "paper/main.pdf": {
-      "bytes": 202789,
-      "sha256": "07ba973d373e3bbdca9032ff73d4f4fbd4be10921455b468a2ace0654b3bc268"
+      "bytes": 447547,
+      "sha256": "fa798b08f9fdf20895eb6581b8b9229a42e97fd1802188fe86612cf1a9813792"
     },
     "paper/main.tex": {
-      "bytes": 43883,
-      "sha256": "226a11d068ad80707047cb1a091811b65b810086f8e5fb2ac40638c5f2e955c8"
+      "bytes": 43612,
+      "sha256": "d0a59936ef9bee97a505d3f1ef6fdb62c68eeee4c580599847a424a9b9e658c9"
     },
     "paper/NUMERICAL_CONSISTENCY.json": {
       "bytes": 571,
@@ -216,8 +216,8 @@
       "sha256": "8c9fb7699110c321ad1945414babd7c844de2c09a13f09691719c0678b339623"
     },
     "README.md": {
-      "bytes": 5561,
-      "sha256": "5a0893476eb515400c84d0b49932dfa3711000a55e584fd5fa8537a0273520eb"
+      "bytes": 5191,
+      "sha256": "0667eb11d342f740c0e82847be54f355ce2f116e634ad00879a74fca80a1a7d6"
     },
     "requirements-validation.txt": {
       "bytes": 378,

@@ -1,6 +1,6 @@
 # Finite-sample certificates for deadline restart decisions
 
-Private research release accompanying an **unpublished** journal-neutral manuscript. Licenses are unassigned; public release is blocked pending the sole author's ownership/license decision and separate approval. Individual author details remain explicit placeholders. See [release decisions](docs/RELEASE_CHECKLIST.md).
+Code, data and results accompanying an **unpublished** journal-neutral manuscript. Licenses are currently unassigned.
 
 The research question is when pilot runtimes can certify that restarting improves the probability of completing a fresh randomized run before a deadline, after charging restart overhead and pilot work.
 
@@ -59,4 +59,4 @@ Description: Reproducible finite-sample deadline restart certificates: identifia
 
 Topics: `applied-mathematics`, `stochastic-processes`, `restart-strategies`, `finite-sample-inference`, `reproducible-research`, `randomized-algorithms`, `confidence-bands`.
 
-For initial upload use a **private** GitHub repository. No remote has been initialized and nothing has been pushed or published. Upload this folder's release contents; local ignored `build/`, caches and virtual environments are not release files. The validated `FILE_MANIFEST.json` is the authoritative inventory.
+Local ignored `build/`, caches and virtual environments are not release files. The validated `FILE_MANIFEST.json` is the authoritative inventory.
